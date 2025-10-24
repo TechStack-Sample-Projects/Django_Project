@@ -3,10 +3,14 @@ FROM python:3.11-slim
 WORKDIR /app
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential libpq-dev netcat curl \
+    build-essential \
+    libpq-dev \
+    netcat-openbsd \
+    curl \
  && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt /app/
+
 RUN pip install --upgrade pip \
  && pip install -r requirements.txt
 

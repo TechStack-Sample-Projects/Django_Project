@@ -1,7 +1,13 @@
 {
   "ExpandedNodes": [
-    ""
+    "",
+    "\\app",
+    "\\app\\config",
+    "\\app\\core",
+    "\\app\\core\\migrations",
+    "\\app\\templates",
+    "\\nginx"
   ],
-  "SelectedNode": "\\D:\\DjangoProject",
+  "SelectedNode": "\\app\\config\\settings.py",
   "PreviewInSolutionExplorer": false
 }

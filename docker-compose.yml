@@ -1,11 +1,13 @@
+version: "3.9"
+
 services:
   db:
     image: postgres:15-alpine
     container_name: postgres
     environment:
-      POSTGRES_DB: django_db
-      POSTGRES_USER: django_user
-      POSTGRES_PASSWORD: secret123
+      POSTGRES_DB: "django_db"
+      POSTGRES_USER: "django_user"
+      POSTGRES_PASSWORD: "secret123"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
@@ -20,14 +22,14 @@ services:
   web:
     build: .
     container_name: django_web
-    command: /app/wait-for-db.sh db gunicorn app.wsgi:application --bind 0.0.0.0:8000 --workers 3
+    command: "/app/wait-for-db.sh db gunicorn app.wsgi:application --bind 0.0.0.0:8000 --workers 3 --log-level info"
     environment:
-      POSTGRES_DB: django_db
-      POSTGRES_USER: django_user
-      POSTGRES_PASSWORD: secret123
-      POSTGRES_HOST: db
-      POSTGRES_PORT: 5432
-      REDIS_URL: redis://redis:6379/0
+      POSTGRES_DB: "django_db"
+      POSTGRES_USER: "django_user"
+      POSTGRES_PASSWORD: "secret123"
+      POSTGRES_HOST: "db"
+      POSTGRES_PORT: "5432"
+      REDIS_URL: "redis://redis:6379/0"
       DEBUG: "True"
       ALLOWED_HOSTS: "localhost,127.0.0.1"
       SECRET_KEY: "django-insecure-sample-key"
@@ -44,14 +46,14 @@ services:
   celery:
     build: .
     container_name: celery_worker
-    command: celery -A app worker -l info
+    command: "celery -A app worker -l info"
     environment:
-      POSTGRES_DB: django_db
-      POSTGRES_USER: django_user
-      POSTGRES_PASSWORD: secret123
-      POSTGRES_HOST: db
-      POSTGRES_PORT: 5432
-      REDIS_URL: redis://redis:6379/0
+      POSTGRES_DB: "django_db"
+      POSTGRES_USER: "django_user"
+      POSTGRES_PASSWORD: "secret123"
+      POSTGRES_HOST: "db"
+      POSTGRES_PORT: "5432"
+      REDIS_URL: "redis://redis:6379/0"
     volumes:
       - ./app:/app:z
     depends_on:
@@ -63,14 +65,14 @@ services:
   celery-beat:
     build: .
     container_name: celery_beat
-    command: celery -A app beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+    command: "celery -A app beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler"
     environment:
-      POSTGRES_DB: django_db
-      POSTGRES_USER: django_user
-      POSTGRES_PASSWORD: secret123
-      POSTGRES_HOST: db
-      POSTGRES_PORT: 5432
-      REDIS_URL: redis://redis:6379/0
+      POSTGRES_DB: "django_db"
+      POSTGRES_USER: "django_user"
+      POSTGRES_PASSWORD: "secret123"
+      POSTGRES_HOST: "db"
+      POSTGRES_PORT: "5432"
+      REDIS_URL: "redis://redis:6379/0"
     volumes:
       - ./app:/app:z
     depends_on:

@@ -1,1 +1,47 @@
-# ADD Docker Compose CONTENT HERE
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:13
+    container_name: erfan_postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    env_file:
+      - ./.env
+
+  redis:
+    image: redis:6-alpine
+    container_name: erfan_redis
+
+  backend:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: erfan_backend
+    command: gunicorn config.wsgi:application --bind 0.0.0.0:8000
+    volumes:
+      - ./app:/app
+      - static_volume:/app/staticfiles
+    expose:
+      - 8000
+    env_file:
+      - ./.env
+    depends_on:
+      - postgres
+      - redis
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: erfan_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - static_volume:/app/staticfiles
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  static_volume:
